@@ -53,15 +53,26 @@ export default function Work() {
                 data-testid={`work-web-${i}`}
                 className="group relative bg-[#070707] hover:bg-[#0a0a0a] border border-white/10 hover:border-[#00E5FF]/30 rounded-3xl overflow-hidden transition-all"
               >
-                <div className="aspect-[16/9] bg-gradient-to-br from-[#0a0a0a] via-[#050505] to-[#0a0a0a] relative overflow-hidden border-b border-white/10">
-                  <div className="absolute inset-0 grid-bg opacity-40" />
+                <div
+                  className={`aspect-[16/9] ${
+                    p.logoBg === "light"
+                      ? "bg-white"
+                      : p.logoBg === "black"
+                        ? "bg-black"
+                        : "bg-gradient-to-br from-[#0a0a0a] via-[#050505] to-[#0a0a0a]"
+                  } relative overflow-hidden border-b border-white/10`}
+                >
+                  {p.logoBg !== "light" && p.logoBg !== "black" && (
+                    <div className="absolute inset-0 grid-bg opacity-40" />
+                  )}
                   {p.logo ? (
                     <div className="absolute inset-0 grid place-items-center p-10">
                       <img
                         src={p.logo}
                         alt={`${p.name} logo`}
                         loading="lazy"
-                        className="max-w-[60%] max-h-[70%] object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                        referrerPolicy="no-referrer"
+                        className="max-w-[65%] max-h-[70%] object-contain opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
                     </div>
                   ) : (

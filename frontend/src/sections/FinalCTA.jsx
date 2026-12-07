@@ -55,11 +55,11 @@ export default function FinalCTA() {
             <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
           </Link>
           <a
-            href="mailto:info@thynkit.agency"
+            href="mailto:contact@thinkit.agency"
             data-testid="final-cta-secondary"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium border border-white/15 bg-white/[0.02] hover:bg-white/[0.06] transition-colors"
           >
-            info@thynkit.agency
+            contact@thinkit.agency
           </a>
         </motion.div>
       </div>

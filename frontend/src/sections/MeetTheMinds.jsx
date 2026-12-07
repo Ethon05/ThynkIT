@@ -3,8 +3,8 @@ import { FOUNDERS, TEAM } from "../data/site";
 import { Linkedin } from "lucide-react";
 
 const ABOUT_COPY = [
-  "ThynkIT was born in 2024, founded by two passionate tech enthusiasts, Ehtesham and his friend Shafil. With diverse expertise and a shared vision, they set out to create a unique, all-in-one solution agency. What started as an ambitious idea has quickly transformed into a thriving business, helping clients from different industries achieve their goals through innovative web solutions.",
-  "During their learning journey, the founders identified a gap in the market: the need for seamless integration between development, design, and digital marketing. They believed businesses shouldn't have to go to separate vendors for development, branding, and SEO. With this idea in mind, Thynkit was launched, and in a remarkably short time, they have delivered creative, custom-made solutions for numerous clients.",
+  "THINK IT. was born in 2024, founded by two passionate tech enthusiasts, Ehtesham and his friend Shafil. With diverse expertise and a shared vision, they set out to create a unique, all-in-one solution agency. What started as an ambitious idea has quickly transformed into a thriving business, helping clients from different industries achieve their goals through innovative web solutions.",
+  "During their learning journey, the founders identified a gap in the market: the need for seamless integration between development, design, and digital marketing. They believed businesses shouldn't have to go to separate vendors for development, branding, and SEO. With this idea in mind, THINK IT. was launched, and in a remarkably short time, they have delivered creative, custom-made solutions for numerous clients.",
 ];
 
 export default function MeetTheMinds() {

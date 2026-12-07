@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
 
 const SERVICES = [
   "Web Design & Development",
@@ -86,12 +86,12 @@ export default function Contact() {
 
             <div className="space-y-4 pt-8 border-t border-white/10">
                 <a
-                  href="mailto:info@thynkit.agency"
+                  href="mailto:contact@thinkit.agency"
                   className="flex items-center gap-3 text-neutral-300 hover:text-[#00E5FF] transition-colors"
                   data-testid="contact-email"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>info@thynkit.agency</span>
+                  <span>contact@thinkit.agency</span>
                 </a>
               <div className="flex items-center gap-3 text-neutral-500">
                 <MapPin className="w-4 h-4" />
@@ -122,7 +122,7 @@ export default function Contact() {
                 </h2>
                 <p className="text-neutral-400 leading-relaxed max-w-md mx-auto">
                   We'll be in touch within one business day. If it's urgent, you can also
-                  reach us directly at info@thynkit.agency.
+                  reach us directly at contact@thinkit.agency.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -241,7 +241,7 @@ export default function Contact() {
                   <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
                 </button>
                 <p className="text-xs text-neutral-600 text-center font-mono">
-                  By submitting, you agree to be contacted by Thynk IT.
+                  By submitting, you agree to be contacted by THINK IT.
                 </p>
               </form>
             )}

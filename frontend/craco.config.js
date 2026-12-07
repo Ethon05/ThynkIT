@@ -23,6 +23,20 @@ if (config.enableHealthCheck) {
 }
 
 let webpackConfig = {
+  style: {
+    postcss: {
+      mode: "file",
+      loaderOptions: (postcssLoaderOptions) => {
+        postcssLoaderOptions.postcssOptions = {
+          plugins: [
+            require("tailwindcss"),
+            require("autoprefixer"),
+          ],
+        };
+        return postcssLoaderOptions;
+      },
+    },
+  },
   eslint: {
     configure: {
       extends: ["plugin:react-hooks/recommended"],
@@ -80,21 +94,5 @@ webpackConfig.devServer = (devServerConfig) => {
 
   return devServerConfig;
 };
-
-// Wrap with visual edits (automatically adds babel plugin, dev server, and overlay in dev mode)
-if (isDevServer) {
-  try {
-    const { withVisualEdits } = require("@emergentbase/visual-edits/craco");
-    webpackConfig = withVisualEdits(webpackConfig);
-  } catch (err) {
-    if (err.code === 'MODULE_NOT_FOUND' && err.message.includes('@emergentbase/visual-edits/craco')) {
-      console.warn(
-        "[visual-edits] @emergentbase/visual-edits not installed — visual editing disabled."
-      );
-    } else {
-      throw err;
-    }
-  }
-}
 
 module.exports = webpackConfig;

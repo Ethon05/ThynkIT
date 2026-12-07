@@ -6,6 +6,14 @@ import { WEB_PROJECTS, VIDEO_PROJECTS, driveThumb } from "../data/site";
 import VideoLightbox from "../components/VideoLightbox";
 
 function WebProjectCard({ p, i }) {
+  const [logoErr, setLogoErr] = useState(false);
+  const frameBg =
+    p.logoBg === "light"
+      ? "bg-white"
+      : p.logoBg === "black"
+        ? "bg-black"
+        : "bg-gradient-to-br from-[#0a0a0a] via-[#050505] to-[#0a0a0a]";
+
   return (
     <motion.a
       href={p.url}
@@ -18,15 +26,19 @@ function WebProjectCard({ p, i }) {
       data-testid={`web-project-${i}`}
       className="group relative bg-[#070707] hover:bg-[#0a0a0a] border border-white/10 hover:border-[#00E5FF]/30 rounded-2xl overflow-hidden transition-all flex flex-col"
     >
-      <div className="aspect-[16/10] bg-gradient-to-br from-[#0a0a0a] via-[#050505] to-[#0a0a0a] relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 grid-bg opacity-40" />
-        {p.logo ? (
+      <div className={`aspect-[16/10] ${frameBg} relative overflow-hidden border-b border-white/10`}>
+        {p.logoBg !== "light" && p.logoBg !== "black" && (
+          <div className="absolute inset-0 grid-bg opacity-40" />
+        )}
+        {p.logo && !logoErr ? (
           <div className="absolute inset-0 grid place-items-center p-8">
             <img
               src={p.logo}
               alt={`${p.name} logo`}
               loading="lazy"
-              className="max-w-[70%] max-h-[70%] object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+              referrerPolicy="no-referrer"
+              onError={() => setLogoErr(true)}
+              className="max-w-[72%] max-h-[72%] object-contain opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
             />
           </div>
         ) : (
@@ -84,6 +96,7 @@ export function VideoCard({ v, i, onOpen }) {
           src={driveThumb(v.driveId, 1000)}
           alt={v.title}
           loading="lazy"
+          referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
           className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-[1200ms] ease-out"
         />

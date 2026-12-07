@@ -49,7 +49,7 @@ export default function CaseStudies() {
                   src={c.image}
                   alt={c.title}
                   loading="lazy"
-                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-[1.2s] ease-out"
+                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-[1200ms] ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent" />
                 <div className="absolute top-6 left-6 right-6 flex items-center justify-between">

@@ -16,7 +16,7 @@ export default function Initiatives() {
             </p>
             <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl tracking-tighter font-medium leading-[1.05]">
               In-house bets.<br />
-              <span className="text-neutral-500">Built by Thynk IT, for the world.</span>
+              <span className="text-neutral-500">Built by THINK IT., for the world.</span>
             </h2>
           </div>
           <div className="md:col-span-5">
@@ -41,12 +41,27 @@ export default function Initiatives() {
               data-testid={`initiative-${i}`}
               className="group relative bg-[#0a0a0a] hover:bg-[#0d0d0d] border border-white/10 hover:border-[#00E5FF]/30 rounded-2xl p-8 md:p-10 transition-all"
             >
-              <div className="flex items-start justify-between mb-6">
-                <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight group-hover:text-[#00E5FF] transition-colors">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                {it.featured && it.logo ? (
+                  <img
+                    src={it.logo}
+                    alt={`${it.name} logo`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-9 md:h-10 w-auto max-w-[210px] object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+                  />
+                ) : (
+                  <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight group-hover:text-[#00E5FF] transition-colors">
+                    {it.name}
+                  </h3>
+                )}
+                <ArrowUpRight className="w-5 h-5 text-neutral-600 group-hover:text-[#00E5FF] group-hover:rotate-12 transition-all shrink-0" />
+              </div>
+              {it.featured && it.logo && (
+                <h3 className="font-heading text-lg font-medium tracking-tight text-white group-hover:text-[#00E5FF] transition-colors mb-2">
                   {it.name}
                 </h3>
-                <ArrowUpRight className="w-5 h-5 text-neutral-600 group-hover:text-[#00E5FF] group-hover:rotate-12 transition-all" />
-              </div>
+              )}
               <p className="text-neutral-400 leading-relaxed text-sm md:text-base">{it.desc}</p>
               {it.testimonial && (
                 <div className="mt-6 pt-6 border-t border-white/10">

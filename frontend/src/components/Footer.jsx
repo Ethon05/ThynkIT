@@ -3,9 +3,8 @@ import { useState } from "react";
 import { ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
-import { LOGO_URL } from "../data/site";
-
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { ThinkItLogo } from "./ThinkItLogo";
+import { BRAND, API_BASE as API } from "../config/brand";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -37,7 +36,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           <div className="md:col-span-5 space-y-6">
-            <img src={LOGO_URL} alt="Thynk IT" className="h-9 w-auto" />
+            <Link to="/" aria-label="THINK IT. — Home" className="inline-block">
+              <ThinkItLogo variant="reversed" className="h-8 w-auto" label="THINK IT." />
+            </Link>
             <p className="text-neutral-400 text-base max-w-md leading-relaxed">
               We build the systems that move companies into their next decade.
               AI-native. Senior-led. Engineered to outlast trends.
@@ -87,7 +88,11 @@ export default function Footer() {
           <div className="md:col-span-3">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 mb-4">Reach</p>
             <ul className="space-y-3 text-sm">
-              <li className="text-neutral-300">info@thynkit.agency</li>
+              <li>
+                <a href={BRAND.mailto} className="text-neutral-300 hover:text-[#00E5FF] transition-colors">
+                  {BRAND.contactEmail}
+                </a>
+              </li>
               <li className="text-neutral-500">London · Toronto · Bangladesh</li>
               <li className="flex items-center gap-3 pt-2">
                 <a href="#" data-testid="social-twitter" className="w-9 h-9 grid place-items-center rounded-full border border-white/10 hover:border-[#00E5FF]/60 hover:text-[#00E5FF] transition-colors"><Twitter className="w-4 h-4" /></a>
@@ -105,7 +110,7 @@ export default function Footer() {
         >
           <div className="font-heading font-medium tracking-tighter text-white/[0.06] hover:text-[#00E5FF]/30 transition-colors duration-700 leading-none select-none text-center"
                style={{ fontSize: "clamp(80px, 16vw, 280px)" }}>
-            Thynk IT.
+            THINK IT.
           </div>
           <div className="flex items-center justify-center -mt-4 md:-mt-8 text-neutral-500 group-hover:text-white transition-colors text-sm font-mono uppercase tracking-[0.3em]">
             Engineer the future <ArrowUpRight className="w-4 h-4 ml-2" />
@@ -113,7 +118,7 @@ export default function Footer() {
         </Link>
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-500 font-mono uppercase tracking-widest">
-          <p>© {year} Thynk IT — All rights reserved.</p>
+          <p>© {year} THINK IT. — All rights reserved.</p>
           <div className="flex items-center gap-3">
             <span className="live-dot" /> All systems operational
           </div>

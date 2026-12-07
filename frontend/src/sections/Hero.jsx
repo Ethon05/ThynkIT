@@ -171,7 +171,7 @@ export default function Hero() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500">
-                  thynkit.agency / promo
+                  thinkit.agency / promo
                 </span>
                 <span className="live-dot" />
               </div>

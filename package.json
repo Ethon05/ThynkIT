@@ -1,0 +1,20 @@
+{
+  "name": "think-it",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run build:frontend && node server.js",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build": "npm run build:frontend",
+    "start": "node server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

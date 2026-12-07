@@ -1,10 +1,7 @@
-export const LOGO_URL =
-  "https://customer-assets.emergentagent.com/job_95b3baa6-214c-4019-a2c6-8593700cfdc0/artifacts/usea778u_logo.png";
-
 export const HERO_VIDEO_URL =
   "https://customer-assets.emergentagent.com/job_ai-innovation-labs-1/artifacts/8xekaci4_Final%20ThinKIT%20web%20Vid.mp4";
 
-// Drive helper used for both image logos and video thumbs/embeds
+// Google Drive helper for client image logos and video thumbnails/embeds
 export const driveThumb = (id, size = 1000) =>
   `https://drive.google.com/thumbnail?id=${id}&sz=w${size}`;
 export const drivePreview = (id) =>
@@ -323,18 +320,16 @@ export const SERVICE_DETAILS = {
   },
 };
 
-// Drive logo IDs mapped to projects (only confident matches)
+// Drive logo IDs for active client projects
 const LOGOS = {
   sopee: "1tMz8Jqob8r4CDCvVVdgnODEZylQT8GO8",
   rico: "1LULv1S9Al1bsZGdcXPNgW4nySVLA6rDA",
   stdavids: "1dHDExo4XNuksENiKLlYKXVQcSWNJbRtv",
   escapebags: "1sYlZ9hhGQQIY7cGPtKZPoMkBolgheZtD",
   dentex: "1Fzfbpjz-Bt8xKdrzoGp99ayU7anRyh_D",
-  goldenUnion: "1jzkjtgVM83Rx2n-cQcuaWDlf8y9vBxsZ",
   eros: "1EtdG-DhODHIqgD4ee-f04JCTRxV-50a5",
   broodchic: "1DZB9BiWGfP5BxY2d9UhM1rnkDgW-L-8S",
   interia: "1Mt1RbJV8IhszOlSPtR9ZaDEGibMx28bY",
-  wexler: "1jMYdyeb5U2DZA7MpRNl9p0_u1kBkgzM4",
   ahmedpool: "1dQfRCOsK2EK0X6wPokZMW-dDRrC2CJVo",
   taqneo: "1n9vTOSORTskoIAI5OxiyN15F-EMwZWQM",
   dollap: "1PNgMjB9Jip2mIt2FsXV1STRfKUhBWAbg",
@@ -352,27 +347,152 @@ export const TEAM = [
   { name: "Abdullah Sayed", role: "Video & Motion Graphics Editor", image: driveThumb("1fv1kB2kqpX7bj_b2ZuvXUjYlyrZbrMIe") },
 ];
 
-// Web projects — ordered as requested:
-// Sopee AI + Escape Bags new, Ruthless Studio moved to lower section
+// Selected Work — Client Portfolio Projects (strictly separated from INITIATIVES)
 export const WEB_PROJECTS = [
-  { name: "Sopee AI", url: "https://sopee-ai.vercel.app/", logo: "https://customer-assets.emergentagent.com/job_ai-innovation-labs-1/artifacts/7o7l4fjh_Sopee%20AI.png" },
-  { name: "Rico International", url: "https://www.ricointernational.net/", logo: driveThumb(LOGOS.rico) },
-  { name: "Saint David's IELTS", url: "https://www.stdavidsielts.com", logo: driveThumb(LOGOS.stdavids), testimonial: { author: "Rifat Rahman", quote: "Clean, fast, and exactly what our students needed." } },
-  { name: "Escape Bags", url: "https://escapebagsbd.com/", logo: driveThumb(LOGOS.escapebags) },
-  { name: "Dentex", url: "https://www.dentex.cc", logo: driveThumb(LOGOS.dentex), testimonial: { author: "Sumettro Saha", quote: "They translated a complex brief into a beautiful product." } },
-  { name: "Golden Union", url: "https://www.guwendy.com/", logo: driveThumb(LOGOS.goldenUnion) },
-  { name: "Badhon Fashion", url: "https://www.badhonfashion.com/" },
-  { name: "Eros BD", url: "https://www.erosbd.shop/", logo: driveThumb(LOGOS.eros) },
-  { name: "Broodchic", url: "https://www.broodchic.com/", logo: driveThumb(LOGOS.broodchic) },
-  { name: "Interia Ltd.", url: "https://interia-ebon.vercel.app/", logo: driveThumb(LOGOS.interia) },
-  { name: "Wexler & Hart Cleaning Co.", url: "https://www.wnhcleaning.com.au/", logo: "https://customer-assets.emergentagent.com/job_ai-innovation-labs-1/artifacts/qdajj8k2_Wexler%26Hart.png" },
-  { name: "Ahmed Swimmingpool Ltd.", url: "https://crystal-waters-new.preview.emergentagent.com/", logo: driveThumb(LOGOS.ahmedpool) },
-  { name: "Taqneo — KSA Tech Startup", url: "https://www.taqneo.com/", logo: driveThumb(LOGOS.taqneo) },
-  { name: "Neo ID", url: "https://www.neo-id.com/" },
-  { name: "Tom James | Gunnar Churchwell", url: "https://the-wolf-s-tailor-gc.vercel.app/" },
-  { name: "Dollap. — Albanian Marketplace", url: "#", logo: driveThumb(LOGOS.dollap) },
-  // Moved to lower section per request
-  { name: "Ruthless Studio / Ruthless Supplement US", url: "https://ruthlessstudio.co", logo: driveThumb(LOGOS.ruthless), testimonial: { author: "Ashif Shahriar", quote: "Thynk IT shipped a launch site that converted from day one." } },
+  {
+    name: "Jigsaw Consultants",
+    url: "https://www.jigsawconsultants.org/",
+    category: "Disability Inclusion & Advocacy",
+    desc: "Advances disability inclusion in Bangladesh through inclusive employment, skills development, accessibility audits, and advocacy.",
+    logo: "/assets/aistudio/FaviconJC_cf72a43a.png",
+    logoBg: "dark",
+    featured: true,
+  },
+  {
+    name: "Assetsnext Property LLC",
+    url: "https://assetsnext.com",
+    category: "Property Preservation",
+    desc: "North & South Carolina property preservation, securing, winterization, debris removal, lawn care, and mortgage field inspections.",
+    logo: "/assets/aistudio/Anwar_Landmark_6ac1a91a.png",
+    logoBg: "light",
+    featured: true,
+  },
+  {
+    name: "Carbon8",
+    url: "https://www.carbon8.shop/",
+    category: "Online Storefront",
+    // NOTE: www.carbon8.shop could not be resolved during automated audit; update description once live copy is provided.
+    desc: "Official Carbon8 storefront at carbon8.shop. Project summary pending live site review.",
+    pendingVerification: true,
+    logo: "/assets/aistudio/image_3d8b5bf5.png",
+    logoBg: "black",
+    featured: true,
+  },
+  {
+    name: "TMIX Roofing",
+    url: "https://tmixroofing.com/",
+    category: "Roofing & Construction",
+    desc: "Serving the Greater Portland area for 30+ years with roof replacement, repair, cleaning, and gutter services.",
+    logo: "/assets/tmix-white-logo.png",
+    logoBg: "dark",
+    featured: true,
+  },
+  {
+    name: "Sopee AI",
+    url: "https://sopee-ai.vercel.app/",
+    category: "Web & AI Product",
+    logo: "https://customer-assets.emergentagent.com/job_ai-innovation-labs-1/artifacts/7o7l4fjh_Sopee%20AI.png",
+    logoBg: "dark",
+  },
+  {
+    name: "Rico International",
+    url: "https://www.ricointernational.net/",
+    category: "Corporate Web",
+    logo: driveThumb(LOGOS.rico),
+    logoBg: "dark",
+  },
+  {
+    name: "Saint David's IELTS",
+    url: "https://www.stdavidsielts.com",
+    category: "Education",
+    logo: driveThumb(LOGOS.stdavids),
+    logoBg: "dark",
+    testimonial: {
+      author: "Rifat Rahman",
+      quote: "Clean, fast, and exactly what our students needed.",
+    },
+  },
+  {
+    name: "Escape Bags",
+    url: "https://escapebagsbd.com/",
+    category: "E-Commerce",
+    logo: driveThumb(LOGOS.escapebags),
+    logoBg: "dark",
+  },
+  {
+    name: "Dentex",
+    url: "https://www.dentex.cc",
+    category: "Healthcare & Web",
+    logo: driveThumb(LOGOS.dentex),
+    logoBg: "dark",
+    testimonial: {
+      author: "Sumettro Saha",
+      quote: "They translated a complex brief into a beautiful product.",
+    },
+  },
+  {
+    name: "Eros BD",
+    url: "https://www.erosbd.shop/",
+    category: "E-Commerce",
+    logo: driveThumb(LOGOS.eros),
+    logoBg: "dark",
+  },
+  {
+    name: "Broodchic",
+    url: "https://www.broodchic.com/",
+    category: "Retail & Brand",
+    logo: driveThumb(LOGOS.broodchic),
+    logoBg: "dark",
+  },
+  {
+    name: "Interia Ltd.",
+    url: "https://interia-ebon.vercel.app/",
+    category: "Architecture & Interiors",
+    logo: driveThumb(LOGOS.interia),
+    logoBg: "dark",
+  },
+  {
+    name: "Ahmed Swimmingpool Ltd.",
+    url: "https://crystal-waters-new.preview.emergentagent.com/",
+    category: "Commercial Web",
+    logo: driveThumb(LOGOS.ahmedpool),
+    logoBg: "dark",
+  },
+  {
+    name: "Taqneo — KSA Tech Startup",
+    url: "https://www.taqneo.com/",
+    category: "Technology Startup",
+    logo: driveThumb(LOGOS.taqneo),
+    logoBg: "dark",
+  },
+  {
+    name: "Neo ID",
+    url: "https://www.neo-id.com/",
+    category: "Digital Identity",
+  },
+  {
+    name: "Tom James | Gunnar Churchwell",
+    url: "https://the-wolf-s-tailor-gc.vercel.app/",
+    category: "Bespoke Tailoring",
+  },
+  {
+    name: "Dollap. — Albanian Marketplace",
+    url: "#",
+    category: "Marketplace",
+    logo: driveThumb(LOGOS.dollap),
+    logoBg: "dark",
+  },
+  {
+    name: "Ruthless Studio / Ruthless Supplement US",
+    url: "https://ruthlessstudio.co",
+    category: "DTC Launch",
+    logo: driveThumb(LOGOS.ruthless),
+    logoBg: "dark",
+    testimonial: {
+      author: "Ashif Shahriar",
+      quote: "THINK IT. shipped a launch site that converted from day one.",
+    },
+  },
 ];
 
 export const VIDEO_PROJECTS = [
@@ -390,11 +510,60 @@ export const VIDEO_PROJECTS = [
   { title: "Common Mistakes", category: "Educational", driveId: "1LH-TbgKRT63_pxhKMlR-DpEgE3U0D6Cd" },
 ];
 
+// Our Initiatives — Ventures, products, and open-source tools distinct from client portfolio work
 export const INITIATIVES = [
-  { name: "Grihoo", url: "https://grihoo-housing.vercel.app/", desc: "A housing discovery platform built in-house." },
-  { name: "Aerogro", url: "https://www.aerogro.org/", desc: "An initiative for sustainable urban agriculture.", logo: driveThumb("1HtKOSsCaDXYjNxRw6KL-NGLmBo9vc_ey") },
-  { name: "Comment Sensei", url: "https://github.com/CHNsPart/Comment-Analysis-VADER-SVM-Model", desc: "Open-source YouTube tutorial evaluator using VADER + SVM.", logo: driveThumb("1uaSsZ-YwTwW86A9MZnNpUO1RLBK087Xh") },
-  { name: "Oonkoo", url: "https://www.oonkoo.com/", desc: "Creative product studio.", testimonial: { author: "Touhidul Islam Chayan", quote: "Thynk IT understood the vision and ran with it." } },
+  {
+    name: "ReviewMattrs",
+    url: "https://reviewmatters.ai.studio/",
+    category: "Reputation & NFC SaaS",
+    desc: "NFC Google review cards, QR technology, and reputation management software built to help businesses collect genuine customer reviews effortlessly.",
+    logo: "/assets/aistudio/Reviewmattrs_Logo_with_Green_Spark_946bf599.png",
+    logoBg: "dark",
+    featured: true,
+  },
+  {
+    name: "Kotly",
+    url: "https://www.kotly.app/",
+    category: "Digital Product",
+    // NOTE: www.kotly.app could not be resolved during automated audit; update description once live copy is provided.
+    desc: "Official Kotly web product at kotly.app. Product overview pending live site review.",
+    pendingVerification: true,
+    logo: "/assets/aistudio/Gemini_Generated_Image_u8if31u8if31u8if_4069b4f7.png",
+    logoBg: "dark",
+    featured: true,
+  },
+  {
+    name: "Grihoo",
+    url: "https://grihoo-housing.vercel.app/",
+    category: "In-House Platform",
+    desc: "A housing discovery platform built in-house.",
+  },
+  {
+    name: "Aerogro",
+    url: "https://www.aerogro.org/",
+    category: "Sustainability",
+    desc: "An initiative for sustainable urban agriculture.",
+    logo: driveThumb("1HtKOSsCaDXYjNxRw6KL-NGLmBo9vc_ey"),
+    logoBg: "dark",
+  },
+  {
+    name: "Comment Sensei",
+    url: "https://github.com/CHNsPart/Comment-Analysis-VADER-SVM-Model",
+    category: "Open Source · ML",
+    desc: "Open-source YouTube tutorial evaluator using VADER + SVM.",
+    logo: driveThumb("1uaSsZ-YwTwW86A9MZnNpUO1RLBK087Xh"),
+    logoBg: "dark",
+  },
+  {
+    name: "Oonkoo",
+    url: "https://www.oonkoo.com/",
+    category: "Venture Partner",
+    desc: "Creative product studio.",
+    testimonial: {
+      author: "Touhidul Islam Chayan",
+      quote: "THINK IT. understood the vision and ran with it.",
+    },
+  },
 ];
 
 export const PROCESS_STEPS = [
@@ -411,8 +580,9 @@ export const TECH_STACK = [
   "Vercel", "AWS", "Cloudflare",
 ];
 
+// Active client names displayed in homepage marquee
 export const CLIENT_LOGOS = [
+  "JIGSAW CONSULTANTS", "ASSETSNEXT", "CARBON8", "TMIX ROOFING",
   "SOPEE AI", "RICO INT'L", "ST DAVID'S", "DENTEX", "ESCAPE BAGS",
-  "GOLDEN UNION", "BROODCHIC", "TAQNEO", "NEO ID",
-  "WEXLER & HART", "INTERIA", "EROS BD", "BADHON", "RUTHLESS",
+  "BROODCHIC", "TAQNEO", "NEO ID", "INTERIA", "EROS BD", "RUTHLESS",
 ];

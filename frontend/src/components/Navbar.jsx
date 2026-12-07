@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { LOGO_URL, NAV_LINKS } from "../data/site";
+import { NAV_LINKS } from "../data/site";
+import { ThinkItLogo } from "./ThinkItLogo";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,8 +35,8 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-          <Link to="/" data-testid="navbar-logo-link" className="flex items-center gap-2 group">
-            <img src={LOGO_URL} alt="Thynk IT" className="h-8 md:h-9 w-auto" />
+          <Link to="/" data-testid="navbar-logo-link" className="flex items-center gap-2 group" aria-label="THINK IT. — Home">
+            <ThinkItLogo variant="reversed" className="h-7 md:h-8 w-auto" label="THINK IT." />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" data-testid="navbar-links">

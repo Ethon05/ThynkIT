@@ -1,0 +1,17 @@
+{
+  "short_name": "THINK IT.",
+  "name": "THINK IT. — Creative Technology Studio",
+  "description": "Think smarter. Create better. Innovate further. Web engineering, brand identity, motion, video, data analytics, ML, and AI workflows.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000"
+}

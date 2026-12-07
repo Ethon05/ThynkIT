@@ -1,11 +1,12 @@
 import { useEffect, lazy, Suspense } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import Home from "./pages/Home";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CursorGlow from "./components/CursorGlow";
+import { BRAND } from "./config/brand";
 
 // Lazy-load non-critical routes so the homepage ships with a smaller bundle.
 const Work = lazy(() => import("./pages/Work"));
@@ -43,6 +44,9 @@ function App() {
               <Route path="/work" element={<Work />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              {BRAND.removedProjectPaths.map((p) => (
+                <Route key={p} path={p} element={<Navigate to="/work" replace />} />
+              ))}
             </Routes>
           </Suspense>
         </main>
