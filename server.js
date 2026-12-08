@@ -161,10 +161,14 @@ api.post("/leads", (req, res) => {
   let company = null;
   let budget = null;
   let service = null;
+  let country = null;
+  let timeline = null;
   try {
     company = optionalString(req.body?.company, 160, "company");
     budget = optionalString(req.body?.budget, 80, "budget");
     service = optionalString(req.body?.service, 120, "service");
+    country = optionalString(req.body?.country, 100, "country");
+    timeline = optionalString(req.body?.timeline, 80, "timeline");
   } catch (err) {
     return res.status(422).json({ detail: err.message });
   }
@@ -174,8 +178,10 @@ api.post("/leads", (req, res) => {
     name: rawName.trim(),
     email: rawEmail.trim(),
     company,
+    country,
     budget,
     service,
+    timeline,
     message: rawMessage.trim(),
     routed_to: CONTACT_EMAIL,
     created_at: new Date().toISOString(),
@@ -185,17 +191,40 @@ api.post("/leads", (req, res) => {
   if (leads.length > 500) leads.pop();
 
   console.info(
-    `[THINK IT. API] New lead captured: ${lead.email} from ${ip} (destination=${CONTACT_EMAIL}; SMTP delivery pending external provider config)`
+    `[THINK IT. API] New lead captured id=${lead.id} service=${lead.service || "unspecified"} (destination=${CONTACT_EMAIL})`
   );
 
-  return res.json(lead);
+  return res.json({
+    id: lead.id,
+    status: "received",
+    routed_to: CONTACT_EMAIL,
+    created_at: lead.created_at,
+  });
 });
 
-api.get("/leads", (_req, res) => {
-  res.json(leads.slice(0, 500));
+api.get("/leads", (req, res) => {
+  const expectedToken = (process.env.ADMIN_API_TOKEN || "").trim();
+  if (!expectedToken) {
+    return res.status(403).json({ detail: "Lead listing is disabled." });
+  }
+  const auth = req.headers.authorization || "";
+  const provided = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expectedToken);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ detail: "Unauthorized." });
+  }
+  return res.json(leads.slice(0, 500));
 });
 
 api.post("/newsletter", (req, res) => {
+  if (req.body?.website) {
+    return res.json({
+      id: crypto.randomUUID(),
+      status: "subscribed",
+      created_at: new Date().toISOString(),
+    });
+  }
   const rawEmail = req.body?.email;
   if (!isValidEmail(rawEmail)) {
     return res.status(422).json({ detail: "Please provide a valid email address." });
@@ -215,6 +244,7 @@ api.post("/newsletter", (req, res) => {
 });
 
 api.get("/metrics", (_req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=3600");
   res.json({
     projects_completed: 45,
     videos_delivered: 30,
@@ -250,9 +280,42 @@ app.use((req, res, next) => {
 });
 
 // ---------- Static Frontend Build + Assets ----------
-const frontendBuildDir = path.join(__dirname, "frontend", "build");
-const frontendPublicDir = path.join(__dirname, "frontend", "public");
-const rootPublicAssetsDir = path.join(__dirname, "public", "assets");
+const frontendBuildDir = path.resolve(__dirname, "frontend", "build");
+const frontendPublicDir = path.resolve(__dirname, "frontend", "public");
+const rootPublicAssetsDir = path.resolve(__dirname, "public", "assets");
+
+const KNOWN_ROUTES = new Set([
+  "/",
+  "/services",
+  "/services/web",
+  "/services/brand",
+  "/services/motion",
+  "/services/video",
+  "/services/data",
+  "/services/ml",
+  "/services/seo",
+  "/services/automation",
+  "/services/agents",
+  "/work",
+  "/pricing",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+]);
+
+function resolvePrerenderedFile(routePath) {
+  const clean = routePath === "/" ? "/" : routePath.replace(/\/+$/, "").toLowerCase();
+  if (!KNOWN_ROUTES.has(clean)) return null;
+  const candidate =
+    clean === "/"
+      ? path.join(frontendBuildDir, "index.html")
+      : path.resolve(frontendBuildDir, clean.slice(1), "index.html");
+  if (!candidate.startsWith(frontendBuildDir + path.sep) && candidate !== path.join(frontendBuildDir, "index.html")) {
+    return null;
+  }
+  return fs.existsSync(candidate) ? candidate : null;
+}
 
 if (fs.existsSync(frontendBuildDir)) {
   app.use(
@@ -262,7 +325,7 @@ if (fs.existsSync(frontendBuildDir)) {
       immutable: true,
     })
   );
-  app.use(express.static(frontendBuildDir, { maxAge: "1d", index: false }));
+  app.use(express.static(frontendBuildDir, { maxAge: "1d", index: false, redirect: false }));
 }
 
 // Fallback asset mounts for brand identity PDF & client logos
@@ -292,8 +355,8 @@ app.get("/sitemap.xml", (_req, res) => {
   return res.status(404).send("sitemap.xml not found");
 });
 
-// ---------- SPA Catch-All (React Router multi-page routes) ----------
-app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => {
+// ---------- Prerendered Multi-Page Routes + True HTTP 404 ----------
+app.get(/^(?!\/api(?:\/|$)).*/, (req, res) => {
   const indexHtml = path.join(frontendBuildDir, "index.html");
   if (!fs.existsSync(indexHtml)) {
     return res
@@ -301,8 +364,17 @@ app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => {
       .type("text/plain")
       .send("Frontend build missing. Run `npm run build` first.");
   }
+
+  const normalized = req.path === "/" ? "/" : req.path.replace(/\/+$/, "").toLowerCase();
   res.setHeader("Cache-Control", "no-cache");
-  return res.sendFile(indexHtml);
+
+  if (KNOWN_ROUTES.has(normalized)) {
+    const prerendered = resolvePrerenderedFile(normalized);
+    return res.sendFile(prerendered || indexHtml);
+  }
+
+  const notFoundHtml = path.join(frontendBuildDir, "404.html");
+  return res.status(404).sendFile(fs.existsSync(notFoundHtml) ? notFoundHtml : indexHtml);
 });
 
 // Error handler

@@ -3,6 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import FinalCTA from "../sections/FinalCTA";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { trackEvent } from "../lib/analytics";
+
+const TAB_TO_SERVICE = {
+  web: "Web Design & Development",
+  brand: "Brand Design",
+  media: "Video Editing",
+  ai: "AI Agents & Copilots",
+  seo: "GSEO & Search Ranking",
+};
 
 // Single source of truth for all pricing tiers, keyed by service group.
 const SERVICE_TABS = [
@@ -228,6 +238,7 @@ function PriceTag({ price, cadence }) {
 }
 
 export default function Pricing() {
+  usePageMeta("/pricing");
   const [active, setActive] = useState("web");
   const tabMeta = useMemo(() => SERVICE_TABS.find((t) => t.id === active), [active]);
   const plans = PRICING[active] || [];
@@ -341,7 +352,8 @@ export default function Pricing() {
                     ))}
                   </ul>
                   <Link
-                    to="/contact"
+                    to={`/contact?service=${encodeURIComponent(TAB_TO_SERVICE[active] || "Web Design & Development")}&tier=${encodeURIComponent(`${tabMeta?.label || active} — ${p.tier}`)}`}
+                    onClick={() => trackEvent("cta_click", { location: "pricing", tier: `${active}_${p.tier}` })}
                     data-testid={`pricing-cta-${active}-${i}`}
                     className={`group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all ${
                       p.highlight

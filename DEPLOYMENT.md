@@ -1,80 +1,89 @@
-# THINK IT. — Deployment & Email Setup Guide
+# THINK IT. — Deployment, SEO & Email Setup Guide
 
 Official domain: **https://www.thinkit.agency/**
 Official contact email: **contact@thinkit.agency**
-Brand system: **Intelligence Evolved** (`#000000`, `#FFFFFF`, `#2563EB`, `#EDF0F3`)
 
 ---
 
 ## 1. Architecture Summary
 
-- **Frontend (`frontend/`)**: React 19 + CRACO + Tailwind CSS + Framer Motion + React Router v7 (multi-page SPA with lazy-loaded routes).
-- **Preview / Unified Server (`server.js`)**: Express API (`/api/*`) + serves compiled `frontend/build` static output on `0.0.0.0:3000` with `301` redirects for removed legacy portfolio slugs.
-- **Production Hosting**: Live domain `www.thinkit.agency` is served by **Vercel** (nameservers `ns1.vercel-dns.com`, `ns2.vercel-dns.com`). `frontend/vercel.json` is preserved intact.
+- **Frontend (`frontend/`)**: React 19 + CRACO + Tailwind CSS + Framer Motion + React Router v7 with **build-time static HTML prerendering** (`frontend/scripts/prerender.js`) producing unique `<title>`, `<meta description>`, `<link rel="canonical">`, Open Graph / Twitter cards, Schema.org JSON-LD, and crawlable semantic HTML for all 17 routes plus `404.html`.
+- **Vercel Serverless API (`frontend/api/`)**:
+  - `POST /api/leads` — Contact form lead capture with input validation, rate limiting (5/10 min per IP), honeypot spam protection, HTML-escaped email delivery via Resend (`RESEND_API_KEY`), and optional HTTPS webhook forwarding (`LEAD_WEBHOOK_URL`).
+  - `POST /api/newsletter` — Footer newsletter signup with validation, rate limiting, and optional notifications.
+  - `GET /api/metrics` — Studio impact metrics cached at the edge (`s-maxage=3600`).
+- **Unified Express Server (`server.js`)**: Serves prerendered `frontend/build` routes (with true HTTP `404` on unknown paths and `301` redirects for removed legacy project slugs) plus `/api/*` on `0.0.0.0:3000`.
 
 ---
 
-## 2. Deploy Frontend to Vercel
+## 2. Deploy to Vercel (Recommended)
 
-1. Push the updated repository on a feature branch (e.g. `feat/think-it-rebrand`) and open a Pull Request to preview the deployment before merging to `main`.
+1. Push updates on a branch or PR, verify the preview deployment, then merge to `main`.
 2. In **Vercel → Project Settings**:
    - **Root Directory**: `frontend`
-   - **Build Command**: `npm run build` (uses `NODE_ENV=production BABEL_ENV=production FAST_REFRESH=false craco build`)
+   - **Build Command**: `yarn build` (runs `craco build && node scripts/prerender.js`)
    - **Output Directory**: `build`
-3. Configure environment variables in Vercel:
-   ```env
-   REACT_APP_CONTACT_EMAIL=contact@thinkit.agency
-   REACT_APP_BACKEND_URL=https://<your-api-host>   # no trailing slash
-   ```
-4. Verify the preview URL across desktop & mobile, then merge to `main` to deploy to `https://www.thinkit.agency/`.
+3. Configure **Environment Variables** in Vercel:
+   - Leave `REACT_APP_BACKEND_URL` **blank** so forms call same-origin `/api/*` serverless functions natively.
+   - **Server-side (Production & Preview — never prefix with `REACT_APP_`)**:
+     ```env
+     CONTACT_EMAIL=contact@thinkit.agency
+     CORS_ORIGINS=https://www.thinkit.agency,https://thinkit.agency
+     RESEND_API_KEY=<your-resend-api-key>
+     RESEND_FROM=THINK IT. Website <contact@thinkit.agency>
+     LEAD_WEBHOOK_URL=https://<optional-https-crm-or-slack-webhook>
+     ```
+   - **Optional Public Analytics & Search Verification**:
+     ```env
+     REACT_APP_CONTACT_EMAIL=contact@thinkit.agency
+     REACT_APP_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+     REACT_APP_GSC_VERIFICATION=<google-site-verification-token>
+     ```
 
 ---
 
-## 3. Deploy API Server (Node/Express)
+## 3. Email & DNS Configuration (`contact@thinkit.agency`)
 
-If hosting `server.js` directly (Railway, Render, Fly.io, VPS):
-- **Build**: `npm run build`
-- **Start**: `node server.js`
-- **Environment Variables** (server-side only — never expose SMTP secrets in frontend):
-  ```env
-  CORS_ORIGINS=https://www.thinkit.agency,https://thinkit.agency
-  CONTACT_EMAIL=contact@thinkit.agency
-  LEAD_NOTIFY_EMAIL=contact@thinkit.agency
-  SMTP_HOST=<your-smtp-host>
-  SMTP_PORT=587
-  SMTP_USER=<your-smtp-user>
-  SMTP_PASS=<your-app-password>
-  SMTP_FROM=contact@thinkit.agency
-  ```
+Live DNS audit showed `thinkit.agency` uses **Vercel DNS** (`ns1.vercel-dns.com` / `ns2.vercel-dns.com`) with **no MX or SPF records** yet.
+In **Vercel Dashboard → Domains → thinkit.agency → DNS Records**, add your mail provider's records without altering Vercel `A`/`CNAME` web records:
+
+- **Google Workspace** (or Zoho / Fastmail):
+  - **MX** record (`SMTP.GOOGLE.COM`, priority `1`)
+  - **SPF TXT** (`v=spf1 include:_spf.google.com ~all` — plus `include:amazonses.com` or Resend's domain verification records if sending via Resend)
+  - **DKIM TXT** from your mail provider & Resend dashboard
+  - **DMARC TXT** (`_dmarc`: `v=DMARC1; p=quarantine; rua=mailto:contact@thinkit.agency`)
 
 ---
 
-## 4. Email & DNS Configuration (`contact@thinkit.agency`)
+## 4. Google Search Console & Indexing Setup
 
-Live DNS audit confirmed `thinkit.agency` uses **Vercel DNS** (`ns1.vercel-dns.com` / `ns2.vercel-dns.com`) and currently has **no MX records** (`ENODATA`).
-To activate `contact@thinkit.agency`, pick a mail provider and add its DNS records in **Vercel Dashboard → Domains → thinkit.agency → DNS Records**:
-
-- **Google Workspace** (recommended): Add Google MX record (`SMTP.GOOGLE.COM`, priority `1`), SPF TXT (`v=spf1 include:_spf.google.com ~all`), DKIM TXT from Google Admin Console, and DMARC TXT (`v=DMARC1; p=quarantine; rua=mailto:contact@thinkit.agency`).
-- **Zoho Mail / Fastmail / cPanel Email**: Add the provider's exact MX, SPF, DKIM, and DMARC TXT records inside Vercel DNS without altering the Vercel `A` / `CNAME` web records (`216.198.79.1`, `64.29.17.1`).
-- Once live, test inbound + outbound delivery to `contact@thinkit.agency` and wire server-side SMTP/Resend/Postmark credentials into your API host so `/api/leads` forwards inquiries automatically.
-
----
-
-## 5. Pre-Launch QA Checklist
-
-- [ ] Homepage hero headline renders immediately (`Think smarter. Create better. Innovate further.`) and showreel autoplays muted
-- [ ] All routes return HTTP `200`: `/`, `/services`, `/services/:slug` (9 pages), `/work`, `/pricing`, `/about`, `/contact`
-- [ ] Legacy removed project paths redirect (`301`) to `/work`
-- [ ] Client logos render cleanly with proper contrast (Assetsnext on white, Carbon8 on black, Jigsaw/TMIX/ReviewMattrs/Kotly on dark)
-- [ ] ReviewMattrs & Kotly appear under **Our Initiatives**, strictly separated from client work
-- [ ] Verify live copy/status for `https://www.carbon8.shop/` and `https://www.kotly.app/` once DNS resolves
-- [ ] All email links & form notices display `contact@thinkit.agency` (`mailto:contact@thinkit.agency`)
-- [ ] Contact form handles valid submit, validation (`422`), honeypot bots, and rate-limiting (`429` after 5 submits / 10 min)
-- [ ] Newsletter subscription handles valid email, duplicate idempotency, and invalid email (`422`)
+1. Open [Google Search Console](https://search.google.com/search-console) and add `https://www.thinkit.agency` (Domain property via Vercel TXT record **or** URL-prefix via `REACT_APP_GSC_VERIFICATION` env var + redeploy).
+2. Submit sitemap: **`https://www.thinkit.agency/sitemap.xml`** (17 verified URLs).
+3. Request indexing on `/`, `/services`, `/services/web`, `/services/agents`, `/services/seo`, `/work`, `/pricing`, and `/contact`.
+4. Also verify **Bing Webmaster Tools** (which feeds ChatGPT & Copilot search indexing) and submit the same `sitemap.xml`.
+5. Validate rich results via Google Rich Results Test (`Service`, `FAQPage`, `BreadcrumbList`, `OfferCatalog`, `Organization`).
 
 ---
 
-## 6. Rollback Instructions
+## 5. External Media Optimization (Hero Promo Video)
 
-- **Vercel**: Open **Deployments** → locate the previous production deployment → click `...` → **Promote to Production** (instant rollback).
-- **GitHub / Git**: Revert the merge commit (`git revert -m 1 <merge-sha> && git push origin main`) to restore the prior codebase cleanly without rewriting history.
+The homepage showreel (`HERO_VIDEO_URL` in `frontend/src/data/site.js`) now uses `preload="metadata"` to avoid blocking initial load, **however the hosted MP4 file on the external CDN is currently 176.4 MB**.
+To further improve mobile Core Web Vitals & bandwidth, transcode and re-host a web-optimized version (target **6–12 MB** MP4/H.264 + optional WebM/VP9) using:
+
+```bash
+ffmpeg -i input.mp4 -c:v libx264 -crf 26 -preset slow -vf "scale=1280:-2" -movflags +faststart -c:a aac -b:a 128k thinkit-promo-720p.mp4
+```
+
+Then replace `HERO_VIDEO_URL` with the new CDN link.
+
+---
+
+## 6. Post-Deploy QA Checklist
+
+- [ ] `https://www.thinkit.agency/api/metrics` returns JSON `200` (not `index.html`)
+- [ ] Contact form (`POST /api/leads`) delivers inquiries to `contact@thinkit.agency`
+- [ ] Newsletter (`POST /api/newsletter`) validates emails & returns `200`
+- [ ] Unknown URLs (e.g. `/nonexistent-test`) return HTTP `404` with `noindex, nofollow`
+- [ ] Removed project slugs (`/work/badhon-fashion`, `/work/wexler-hart`, `/work/golden-union`) return permanent redirect → `/work`
+- [ ] Social preview cards render `https://www.thinkit.agency/og-image.png` (1200×630) on LinkedIn / X / Slack
+- [ ] Update descriptions/status for pending client/initiative domains once deployed (`carbon8.shop`, `kotly.app`, etc.)

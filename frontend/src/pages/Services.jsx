@@ -3,8 +3,11 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SERVICES } from "../data/site";
 import FinalCTA from "../sections/FinalCTA";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Services() {
+  usePageMeta("/services");
+
   return (
     <div data-testid="services-page">
       <section className="relative pt-40 pb-20 overflow-hidden">

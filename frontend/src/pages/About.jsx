@@ -1,6 +1,7 @@
 import MeetTheMinds from "../sections/MeetTheMinds";
 import FinalCTA from "../sections/FinalCTA";
 import { motion } from "framer-motion";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const VALUES = [
   { n: "01", title: "Senior, always.", desc: "No bait-and-switch. The people in your kickoff are the people doing the work." },
@@ -10,6 +11,8 @@ const VALUES = [
 ];
 
 export default function About() {
+  usePageMeta("/about");
+
   return (
     <div data-testid="about-page">
       <section className="relative pt-40 pb-12 overflow-hidden">

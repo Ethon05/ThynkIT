@@ -8,8 +8,11 @@ import MeetTheMinds from "../sections/MeetTheMinds";
 import Metrics from "../sections/Metrics";
 import TechStack from "../sections/TechStack";
 import FinalCTA from "../sections/FinalCTA";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Home() {
+  usePageMeta("/");
+
   return (
     <div data-testid="home-page">
       <Hero />

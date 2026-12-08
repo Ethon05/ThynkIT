@@ -1,0 +1,463 @@
+{
+  "siteUrl": "https://www.thinkit.agency",
+  "siteName": "THINK IT.",
+  "ogImage": "https://www.thinkit.agency/og-image.png",
+  "ogImageAlt": "THINK IT. — Creative Technology & AI Studio",
+  "logoUrl": "https://www.thinkit.agency/logo-512.png",
+  "defaultRobots": "index, follow, max-image-preview:large, max-snippet:-1",
+  "routes": {
+    "/": {
+      "path": "/",
+      "title": "THINK IT. — Creative Technology & AI Studio",
+      "description": "THINK IT. builds custom web apps, brand systems, motion, video, data analytics, ML, GSEO, and AI agents for ambitious global teams.",
+      "h1": "From idea to impact.",
+      "eyebrow": "Digital Creative Studio · Est. 2024",
+      "lead": "We craft digital experiences that drive results — custom web engineering, brand systems, motion, video, data analytics, machine learning, GSEO, and AI agents under one roof.",
+      "links": [
+        { "label": "Explore Services", "href": "/services" },
+        { "label": "View Portfolio", "href": "/work" },
+        { "label": "See Pricing", "href": "/pricing" },
+        { "label": "About the Studio", "href": "/about" },
+        { "label": "Start a Project", "href": "/contact" }
+      ],
+      "bullets": [
+        "Web Design & Development (Next.js, React, Headless CMS, E-commerce)",
+        "Brand Design & Identity Systems",
+        "Motion Graphics & Cinematic Video Editing",
+        "Data Analytics, ETL Pipelines & BI Dashboards",
+        "Custom Machine Learning & MLOps",
+        "GSEO & Generative Search Ranking",
+        "AI Workflow Automation (n8n, Make, Zapier) & Custom AI Agents"
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" }
+      ],
+      "pageType": "WebPage"
+    },
+    "/services": {
+      "path": "/services",
+      "title": "Services — Web, Brand, Data, GSEO & AI | THINK IT.",
+      "description": "Explore nine senior-led disciplines: web development, brand design, motion, video editing, data analytics, ML apps, GSEO, automation, and AI agents.",
+      "h1": "Services that compound.",
+      "eyebrow": "Our Craft",
+      "lead": "Nine disciplines, one operating system for ambitious teams. Every engagement is scoped, staffed, and shipped by senior practitioners across London, Toronto, and Bangladesh.",
+      "links": [
+        { "label": "Web Design & Development", "href": "/services/web" },
+        { "label": "Brand Design", "href": "/services/brand" },
+        { "label": "Motion Graphics", "href": "/services/motion" },
+        { "label": "Video Editing", "href": "/services/video" },
+        { "label": "Data Analytics", "href": "/services/data" },
+        { "label": "ML Applications", "href": "/services/ml" },
+        { "label": "GSEO & Search Ranking", "href": "/services/seo" },
+        { "label": "AI Workflow Automation", "href": "/services/automation" },
+        { "label": "AI Agents & Copilots", "href": "/services/agents" }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" }
+      ],
+      "pageType": "CollectionPage"
+    },
+    "/services/web": {
+      "path": "/services/web",
+      "serviceId": "web",
+      "serviceName": "Web Design & Development",
+      "serviceType": "Web Development",
+      "title": "Web Design & Development Services | THINK IT.",
+      "description": "Custom Next.js and React websites, SaaS dashboards, headless CMS builds, and e-commerce engineered for speed, conversion, and Lighthouse 95+ scores.",
+      "h1": "Web Design & Development.",
+      "eyebrow": "[ 01 ] — Service",
+      "lead": "Production-grade marketing sites, SaaS dashboards, e-commerce stores, and bespoke web apps built in Next.js, React, and TypeScript.",
+      "bullets": [
+        "Custom Next.js / React build with type-safe APIs",
+        "Headless CMS (Sanity, Contentful, or Payload) configured for your team",
+        "Lighthouse 95+ on Performance, SEO, and Accessibility",
+        "CMS training + a 60-day post-launch warranty"
+      ],
+      "faqs": [
+        {
+          "q": "How long until launch?",
+          "a": "Marketing sites: 4–8 weeks. SaaS web apps: 8–16 weeks. We scope tightly at kickoff and ship in two-week public increments."
+        },
+        {
+          "q": "Do you support post-launch?",
+          "a": "Yes — a 60-day warranty is included, and most clients move into a retainer for CRO + new features."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "Web Design & Development", "path": "/services/web" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/brand": {
+      "path": "/services/brand",
+      "serviceId": "brand",
+      "serviceName": "Brand Design",
+      "serviceType": "Brand Identity Design",
+      "title": "Brand Design & Identity Systems | THINK IT.",
+      "description": "Logo systems, typography, color rules, Figma libraries, and brand books crafted for startups and scaling businesses across digital and print.",
+      "h1": "Brand Design.",
+      "eyebrow": "[ 02 ] — Service",
+      "lead": "Identity systems that hold up across product, packaging, motion, social, and investor decks — delivered with complete source files and usage guidelines.",
+      "bullets": [
+        "Logo system (primary, mark, lockups) with usage rules",
+        "Type, color, grid, and iconography",
+        "Brand book (PDF + Notion/Figma library)",
+        "Templates: deck, social, email, OG cards, business cards"
+      ],
+      "faqs": [
+        {
+          "q": "Do you do naming?",
+          "a": "Yes — naming sprints are a separate engagement (1–2 weeks) and pair well with the identity sprint."
+        },
+        {
+          "q": "Will I own the files?",
+          "a": "Always. Full source files, fonts licensed in your name, no creative escrow."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "Brand Design", "path": "/services/brand" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/motion": {
+      "path": "/services/motion",
+      "serviceId": "motion",
+      "serviceName": "Motion Graphics",
+      "serviceType": "Motion Design",
+      "title": "Motion Graphics & UI Animation Studio | THINK IT.",
+      "description": "Frame-by-frame motion graphics, product explainers, brand loops, logo reveals, and Lottie UI animations delivered across every platform ratio.",
+      "h1": "Motion Graphics.",
+      "eyebrow": "[ 03 ] — Service",
+      "lead": "From three-second logo reveals to two-minute explainers, we craft motion that fits inside a product, a launch, or a campaign.",
+      "bullets": [
+        "Storyboards + animatic before any animation begins",
+        "Final renders in every aspect ratio you need (16:9, 9:16, 1:1, 4:5)",
+        "Source AE/Resolve files + soundbed stems",
+        "Optional: Lottie exports for the web"
+      ],
+      "faqs": [
+        {
+          "q": "Can you match our existing brand style?",
+          "a": "Yes — give us your brand book and a reference, and we'll match motion language exactly."
+        },
+        {
+          "q": "Music & SFX?",
+          "a": "We license commercial-clear tracks or work with composers for fully custom scores."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "Motion Graphics", "path": "/services/motion" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/video": {
+      "path": "/services/video",
+      "serviceId": "video",
+      "serviceName": "Video Editing",
+      "serviceType": "Video Production & Editing",
+      "title": "Video Editing & Launch Film Production | THINK IT.",
+      "description": "Cinematic launch films, social cutdowns, color grading, sound design, and captioned multi-format edits built to convert across LinkedIn and social.",
+      "h1": "Video Editing.",
+      "eyebrow": "[ 04 ] — Service",
+      "lead": "Launch films, social cutdowns, podcast highlights, product demos, and founder reels edited with narrative pacing, color grading, and sound design.",
+      "bullets": [
+        "Hero edit (master) + 4–8 social cutdowns",
+        "Color grade + sound mix",
+        "Captions burned-in + SRT files",
+        "All deliverables in 4K, 1080p, 9:16, and 1:1"
+      ],
+      "faqs": [
+        {
+          "q": "Do you shoot too?",
+          "a": "We partner with senior DPs in major markets — let us know your location and we'll quote a full production."
+        },
+        {
+          "q": "Turnaround?",
+          "a": "Standard edit: 7–10 business days from rushes. Rush: 48–72 hours with surcharge."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "Video Editing", "path": "/services/video" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/data": {
+      "path": "/services/data",
+      "serviceId": "data",
+      "serviceName": "Data Analytics",
+      "serviceType": "Data Engineering & Business Intelligence",
+      "title": "Data Analytics, BI & ETL Pipelines | THINK IT.",
+      "description": "Turn raw data into decisions with custom ETL pipelines, BigQuery or Snowflake warehouses, dbt models, and Metabase, Looker, or React dashboards.",
+      "h1": "Data Analytics.",
+      "eyebrow": "[ 05 ] — Service",
+      "lead": "Clean ETL pipelines, warehouse modeling, and decision-grade BI dashboards built in your own cloud account.",
+      "bullets": [
+        "ETL/ELT pipelines (Airbyte, Fivetran, or custom)",
+        "Warehouse: BigQuery, Snowflake, or Postgres",
+        "Dashboards in Metabase, Looker, or custom React",
+        "Owner-facing KPI sheet + weekly insight memo (optional)"
+      ],
+      "faqs": [
+        {
+          "q": "Will it work with our stack?",
+          "a": "Almost certainly — we integrate Stripe, HubSpot, Shopify, GA4, Mixpanel, internal Postgres, and 100+ more sources."
+        },
+        {
+          "q": "Who owns the warehouse?",
+          "a": "You do. Everything runs in your cloud account with your billing."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "Data Analytics", "path": "/services/data" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/ml": {
+      "path": "/services/ml",
+      "serviceId": "ml",
+      "serviceName": "ML Applications",
+      "serviceType": "Machine Learning Engineering",
+      "title": "Custom Machine Learning & MLOps | THINK IT.",
+      "description": "Production machine learning systems built with PyTorch, scikit-learn, and FastAPI — recommendations, forecasting, document AI, and drift monitoring.",
+      "h1": "ML Applications.",
+      "eyebrow": "[ 06 ] — Service",
+      "lead": "Custom ML systems shipped to production — recommendation engines, document understanding, churn prediction, semantic search, and monitored inference APIs.",
+      "bullets": [
+        "Production-grade model + inference API (FastAPI or your stack)",
+        "Evaluation harness with held-out metrics",
+        "Monitoring + drift detection",
+        "Documentation and a non-ML-engineer-friendly runbook"
+      ],
+      "faqs": [
+        {
+          "q": "What about LLMs vs traditional ML?",
+          "a": "We choose whichever is cheaper, faster, and more accurate for your case. Often a hybrid wins."
+        },
+        {
+          "q": "Inference cost?",
+          "a": "We design for your unit economics. Custom small models often beat LLM calls on cost and latency."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "ML Applications", "path": "/services/ml" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/seo": {
+      "path": "/services/seo",
+      "serviceId": "seo",
+      "serviceName": "GSEO & Search Ranking",
+      "serviceType": "Search Engine & Generative Engine Optimization",
+      "title": "GSEO & Generative Search Optimization | THINK IT.",
+      "description": "Rank in Google search, AI Overviews, ChatGPT, and Perplexity with technical SEO, Schema.org markup, content systems, and E-E-A-T authority building.",
+      "h1": "GSEO & Search Ranking.",
+      "eyebrow": "[ 07 ] — Service",
+      "lead": "Rank on traditional SERPs and get cited inside Google AI Overviews, ChatGPT, Gemini, and Perplexity with technical SEO, Schema.org, and authority content.",
+      "bullets": [
+        "Technical audit + fix list with implementation",
+        "Schema markup (Article, Product, FAQ, HowTo, Organization)",
+        "Content system: pillar pages, programmatic templates, refreshes",
+        "Monthly performance report + AI citations tracking"
+      ],
+      "faqs": [
+        {
+          "q": "How fast will I see results?",
+          "a": "Technical wins compound in 4–8 weeks. Content + authority typically 3–6 months. We report monthly so there are no surprises."
+        },
+        {
+          "q": "What's 'GSEO'?",
+          "a": "Generative Engine Optimization — getting your content cited inside ChatGPT, Gemini, Perplexity, and Google AI Overviews. Increasingly the bigger traffic source than blue links."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "GSEO & Search Ranking", "path": "/services/seo" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/automation": {
+      "path": "/services/automation",
+      "serviceId": "automation",
+      "serviceName": "AI Workflow Automation",
+      "serviceType": "Business Process & AI Automation",
+      "title": "AI Workflow Automation & n8n Pipelines | THINK IT.",
+      "description": "Automate sales, support, content, and finance operations with self-hosted n8n, Make, Zapier, and custom AI pipelines that pay back fast.",
+      "h1": "AI Workflow Automation.",
+      "eyebrow": "[ 08 ] — Service",
+      "lead": "Replace repetitive manual operations with monitored n8n, Make, Zapier, and Python pipelines across sales, support, content, and finance.",
+      "bullets": [
+        "Audit of repeating workflows + ROI ranking",
+        "n8n / Make / Zapier workflows (or custom Python where required)",
+        "CRM, support, billing, and Slack/email integration",
+        "Owner dashboard + alerts when runs fail"
+      ],
+      "faqs": [
+        {
+          "q": "How is this different from buying Zapier?",
+          "a": "Zapier is the toolbox. We're the team that designs the workflows, integrates with your stack, and keeps them running. Most clients self-host n8n for cost and ownership."
+        },
+        {
+          "q": "Payback period?",
+          "a": "Most workflows pay back inside 60 days. We rank by ROI before building."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "AI Workflow Automation", "path": "/services/automation" }
+      ],
+      "pageType": "Service"
+    },
+    "/services/agents": {
+      "path": "/services/agents",
+      "serviceId": "agents",
+      "serviceName": "AI Agents & Copilots",
+      "serviceType": "AI Agent Development",
+      "title": "AI Agents & Custom Copilots | THINK IT.",
+      "description": "Custom RAG copilots, customer chat assistants, and voice agents powered by GPT-5, Claude, and Gemini — built with tool calling and eval guardrails.",
+      "h1": "AI Agents & Copilots.",
+      "eyebrow": "[ 09 ] — Service",
+      "lead": "Internal copilots, customer-facing chat agents, and voice assistants grounded in your data with RAG, tool calling, evaluations, and guardrails.",
+      "bullets": [
+        "Custom agent or copilot (web, Slack, or voice)",
+        "RAG pipeline grounded in your docs/data",
+        "Tool-calling integration with your APIs",
+        "Eval harness + guardrails + human-in-the-loop fallback"
+      ],
+      "faqs": [
+        {
+          "q": "Which model should we use?",
+          "a": "Depends on cost, latency, and task. We benchmark Claude vs GPT vs Gemini for your specific workload before committing."
+        },
+        {
+          "q": "How do you stop hallucinations?",
+          "a": "RAG grounding + tool-calling + eval harness + guardrails + human escalation paths. Defence in depth."
+        }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Services", "path": "/services" },
+        { "name": "AI Agents & Copilots", "path": "/services/agents" }
+      ],
+      "pageType": "Service"
+    },
+    "/work": {
+      "path": "/work",
+      "title": "Work & Portfolio Archive | THINK IT.",
+      "description": "Explore 18 client web engineering projects, 12 video and motion reels, and 6 in-house initiatives shipped by THINK IT. for teams worldwide.",
+      "h1": "Receipts. Not promises.",
+      "eyebrow": "Portfolio Archive",
+      "lead": "Every site, identity, and reel we've shipped — including Jigsaw Consultants, Assetsnext Property LLC, Carbon8, TMIX Roofing, Sopee AI, Saint David's IELTS, Dentex, Taqneo, and 12 video/motion reels.",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Work", "path": "/work" }
+      ],
+      "pageType": "CollectionPage"
+    },
+    "/pricing": {
+      "path": "/pricing",
+      "title": "Transparent Studio Pricing | THINK IT.",
+      "description": "Clear USD pricing tiers for web builds, brand identity sprints, motion and video packages, AI automation pilots, and monthly GSEO retainers.",
+      "h1": "Transparent pricing. Senior craft.",
+      "eyebrow": "Pricing",
+      "lead": "Compare transparent USD tiers for Web ($1,500–$4,000+), Brand ($1,000–$3,000+), Motion & Video ($500–$2,000+), AI Agents & Automation ($2,000–$6,000+), and GSEO retainers ($800–$1,800/mo).",
+      "bullets": [
+        "Web Starter: $1,500 one-time | Web Growth: $4,000 one-time | Custom Quote",
+        "Brand Identity Lite: $1,000 one-time | Identity Pro: $3,000 one-time | Rebrand Quote",
+        "Video Reel: $500 per video | Launch Bundle: $2,000 per launch | Retainer from $1.5k/mo",
+        "AI Pilot: $2,000 one-time | Production Build: $6,000 one-time | Custom ML Quote",
+        "GSEO Foundation: $800/month | GSEO Growth: $1,800/month | Enterprise Quote"
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Pricing", "path": "/pricing" }
+      ],
+      "pageType": "OfferCatalog"
+    },
+    "/about": {
+      "path": "/about",
+      "title": "About THINK IT. — Leadership & Principles",
+      "description": "Meet the founders and senior engineers behind THINK IT., a creative technology studio operating across London, Toronto, and Bangladesh since 2024.",
+      "h1": "A small studio with disproportionate ambition.",
+      "eyebrow": "About the Studio",
+      "lead": "Founded in 2024 by Ehteshamul Islam (Founder & CEO) and Shafil Al Ekram (Co-Founder & Lead ML Ops Engineer), THINK IT. brings senior engineering, design, motion, video, and AI together in one studio.",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "About", "path": "/about" }
+      ],
+      "pageType": "AboutPage"
+    },
+    "/contact": {
+      "path": "/contact",
+      "title": "Contact THINK IT. — Start a Project",
+      "description": "Start a web, brand, data, GSEO, or AI project with THINK IT. We reply within 24 hours with a tailored scope and discovery call for global teams.",
+      "h1": "Tell us what's hard.",
+      "eyebrow": "Let's Begin",
+      "lead": "We respond to every serious inquiry within 24 hours. Email contact@thinkit.agency or send your project brief to schedule a 30-minute discovery call.",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Contact", "path": "/contact" }
+      ],
+      "pageType": "ContactPage"
+    },
+    "/privacy": {
+      "path": "/privacy",
+      "title": "Privacy Policy & Data Protection | THINK IT.",
+      "description": "Learn how THINK IT. collects, uses, and protects inquiry form details, newsletter subscriptions, and optional analytics data under global privacy laws.",
+      "h1": "Privacy Policy.",
+      "eyebrow": "Legal · Privacy",
+      "lead": "How THINK IT. collects, stores, uses, and protects your personal information when you visit thinkit.agency or submit a project inquiry.",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Privacy Policy", "path": "/privacy" }
+      ],
+      "pageType": "WebPage"
+    },
+    "/terms": {
+      "path": "/terms",
+      "title": "Terms of Service & Website Use | THINK IT.",
+      "description": "Read the terms governing use of thinkit.agency, intellectual property ownership, project scoping, and client engagements with THINK IT.",
+      "h1": "Terms of Service.",
+      "eyebrow": "Legal · Terms",
+      "lead": "Terms governing access to www.thinkit.agency, intellectual property notices, estimates, and client engagement agreements with THINK IT.",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Terms of Service", "path": "/terms" }
+      ],
+      "pageType": "WebPage"
+    },
+    "/404": {
+      "path": "/404",
+      "title": "Page Not Found (404) | THINK IT.",
+      "description": "The page you requested could not be found on thinkit.agency. Explore our services, portfolio archive, pricing, or contact THINK IT. directly.",
+      "robots": "noindex, nofollow",
+      "h1": "Page not found.",
+      "eyebrow": "404 · Not Found",
+      "lead": "The page you're looking for doesn't exist or has moved. Use the links below to explore THINK IT.",
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "Services", "href": "/services" },
+        { "label": "Work", "href": "/work" },
+        { "label": "Contact", "href": "/contact" }
+      ],
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" }
+      ],
+      "pageType": "WebPage"
+    }
+  }
+}

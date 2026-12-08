@@ -5,8 +5,10 @@ import { WEB_PROJECTS, VIDEO_PROJECTS } from "../data/site";
 import { VideoCard } from "../sections/Portfolio";
 import VideoLightbox from "../components/VideoLightbox";
 import FinalCTA from "../sections/FinalCTA";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Work() {
+  usePageMeta("/work");
   const [active, setActive] = useState(null);
 
   return (
@@ -71,6 +73,7 @@ export default function Work() {
                         src={p.logo}
                         alt={`${p.name} logo`}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="max-w-[65%] max-h-[70%] object-contain opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                       />

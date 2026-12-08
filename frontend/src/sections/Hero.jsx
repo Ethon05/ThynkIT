@@ -3,21 +3,15 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Maximize2, PlayCircle, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HERO_VIDEO_URL } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 
 export default function Hero() {
-  // Show headline after a short delay so the promo video gets a clear opening beat
-  const [showText, setShowText] = useState(false);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef(null);
 
-  useEffect(() => {
-    const t = setTimeout(() => setShowText(true), 1400);
-    return () => clearTimeout(t);
-  }, []);
-
   // Explicitly attempt autoplay on mount. iOS Safari, Chrome Android, and
   // some data-saver modes ignore the autoplay attribute but allow a manual
-  // muted .play() call. This is the standard pattern.
+  // muted .play() call.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
@@ -29,7 +23,6 @@ export default function Hero() {
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
     tryPlay();
-    // Retry once the video is ready (covers slow-network mobile)
     v.addEventListener("loadeddata", tryPlay, { once: true });
     v.addEventListener("canplay", tryPlay, { once: true });
     return () => {
@@ -60,9 +53,9 @@ export default function Hero() {
   const handleVideoClick = () => {
     const v = videoRef.current;
     if (!v) return;
-    // first interaction → unmute, ensure playing, then fullscreen
     v.muted = false;
     setMuted(false);
+    trackEvent("video_play", { video_title: "THINK IT. Promo Showreel" });
     const play = v.play();
     if (play && typeof play.then === "function") {
       play.catch(() => {});
@@ -84,9 +77,9 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 1, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.45 }}
           className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-xs font-mono uppercase tracking-[0.2em] text-neutral-300"
           data-testid="hero-badge"
         >
@@ -95,12 +88,12 @@ export default function Hero() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Headline column */}
+          {/* Headline column — immediate opacity for fast LCP */}
           <div className="lg:col-span-6">
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={showText ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 1, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="font-heading text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.02] tracking-tighter font-medium"
               data-testid="hero-headline"
             >
@@ -109,9 +102,9 @@ export default function Hero() {
               <span className="gradient-text italic font-light">impact.</span>
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={showText ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.25 }}
+              initial={{ opacity: 1, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
               className="mt-6 text-2xl md:text-3xl text-white font-heading tracking-tight font-light leading-snug max-w-xl"
             >
               We craft digital experiences <br className="hidden md:block" />
@@ -119,24 +112,26 @@ export default function Hero() {
               <span className="text-[#00E5FF]">results</span>.
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={showText ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.45 }}
+              initial={{ opacity: 1, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.14 }}
               className="mt-6 max-w-lg text-base md:text-lg text-neutral-400 leading-relaxed"
               data-testid="hero-subhead"
             >
-              Your one-stop solution platform for all things digital creative — web,
-              brand, motion, and video, under one roof.
+              Your one-stop solution platform for digital creative &amp; engineering — web
+              apps, brand systems, motion, video, data analytics, GSEO, and AI solutions
+              under one roof.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={showText ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              initial={{ opacity: 1, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
               className="mt-10 flex flex-col sm:flex-row items-start gap-4"
             >
               <Link
                 to="/contact"
+                onClick={() => trackEvent("cta_click", { location: "hero", label: "Get Started" })}
                 data-testid="hero-cta-primary"
                 className="group inline-flex items-center gap-2 bg-white text-black px-7 py-4 rounded-full text-sm font-medium hover:bg-[#00E5FF] transition-all shadow-[0_0_60px_rgba(0,229,255,0.15)]"
               >
@@ -145,6 +140,7 @@ export default function Hero() {
               </Link>
               <Link
                 to="/work"
+                onClick={() => trackEvent("cta_click", { location: "hero", label: "View Our Work" })}
                 data-testid="hero-cta-secondary"
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-medium border border-white/15 bg-white/[0.02] backdrop-blur-md hover:bg-white/[0.06] transition-colors"
               >
@@ -156,9 +152,9 @@ export default function Hero() {
 
           {/* Promo video panel (highlighted, framed iframe-style container) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            initial={{ opacity: 0, scale: 0.97, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 relative"
             data-testid="hero-video-panel"
           >
@@ -185,9 +181,9 @@ export default function Hero() {
                   playsInline
                   webkit-playsinline="true"
                   x5-playsinline="true"
-                  preload="auto"
+                  preload="metadata"
                   disablePictureInPicture
-                  poster={`https://drive.google.com/thumbnail?id=1GmHNW2vXhWKtPWSzFVish47VIZF4kFA5&sz=w1600`}
+                  poster="https://drive.google.com/thumbnail?id=1GmHNW2vXhWKtPWSzFVish47VIZF4kFA5&sz=w1600"
                   onClick={handleVideoClick}
                   data-testid="hero-video"
                   className="absolute inset-0 w-full h-full object-cover"

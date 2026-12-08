@@ -60,7 +60,7 @@
   "scripts": {
     "dev": "PORT=3000 HOST=0.0.0.0 craco start",
     "start": "craco start",
-    "build": "NODE_PATH=./node_modules NODE_ENV=production BABEL_ENV=production FAST_REFRESH=false craco build",
+    "build": "NODE_PATH=./node_modules NODE_ENV=production BABEL_ENV=production FAST_REFRESH=false craco build && node scripts/prerender.js",
     "test": "craco test"
   },
   "browserslist": {

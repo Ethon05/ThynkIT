@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import axios from "axios";
-
-const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
+import { BRAND, API_BASE as API } from "../config/brand";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { trackEvent } from "../lib/analytics";
 
 const SERVICES = [
   "Web Design & Development",
@@ -19,36 +21,89 @@ const SERVICES = [
   "Multiple / Not sure",
 ];
 
-const BUDGETS = ["< $50k", "$50k – $150k", "$150k – $500k", "$500k+"];
+const BUDGETS = [
+  "Under $2,000",
+  "$2,000 – $5,000",
+  "$5,000 – $15,000",
+  "$15,000 – $50,000",
+  "$50,000+",
+  "Monthly Retainer",
+];
+
+const TIMELINES = [
+  "ASAP (2–4 weeks)",
+  "1–2 months",
+  "3–6 months",
+  "Flexible / Exploring",
+];
 
 export default function Contact() {
+  usePageMeta("/contact");
+  const [searchParams] = useSearchParams();
+  const requestedService = searchParams.get("service") || "";
+  const requestedTier = searchParams.get("tier") || "";
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     company: "",
+    country: "",
     budget: "",
-    service: "",
-    message: "",
+    service: SERVICES.includes(requestedService) ? requestedService : "",
+    timeline: "",
+    message: requestedTier ? `Interested in: ${requestedTier}\n\n` : "",
+    website: "", // off-screen spam honeypot
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (requestedService && SERVICES.includes(requestedService)) {
+      setForm((prev) => ({
+        ...prev,
+        service: prev.service || requestedService,
+      }));
+    }
+  }, [requestedService]);
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      toast.error("Name, email, and message are required.");
+    if (!form.name.trim() || !form.email.trim() || form.message.trim().length < 5) {
+      toast.error("Please provide your name, a valid email, and a short project brief.");
       return;
     }
     try {
       setLoading(true);
       await axios.post(`${API}/leads`, form);
+      trackEvent("generate_lead", {
+        service: form.service || "unspecified",
+        budget: form.budget || "unspecified",
+      });
       setSubmitted(true);
       toast.success("Message received. We'll be in touch within 24 hours.");
-      setForm({ name: "", email: "", company: "", budget: "", service: "", message: "" });
+      setForm({
+        name: "",
+        email: "",
+        company: "",
+        country: "",
+        budget: "",
+        service: "",
+        timeline: "",
+        message: "",
+        website: "",
+      });
     } catch (err) {
-      toast.error("Couldn't send right now. Try again or email us directly.");
+      const status = err?.response?.status;
+      const detail = err?.response?.data?.detail;
+      if (status === 429) {
+        toast.error(detail || `Too many submissions. Please email ${BRAND.contactEmail} directly.`);
+      } else if (status === 422) {
+        toast.error(detail || "Please check your inputs and try again.");
+      } else {
+        toast.error(`Couldn't send right now. Try again or email ${BRAND.contactEmail} directly.`);
+      }
     } finally {
       setLoading(false);
     }
@@ -70,9 +125,9 @@ export default function Contact() {
                 Let's begin
               </p>
               <motion.h1
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 1, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.6 }}
                 className="font-heading text-5xl md:text-6xl lg:text-7xl tracking-tighter font-medium leading-[0.95]"
               >
                 Tell us<br />
@@ -80,27 +135,28 @@ export default function Contact() {
               </motion.h1>
               <p className="mt-8 text-lg text-neutral-400 leading-relaxed max-w-md">
                 We respond to every serious inquiry within 24 hours. If it's a fit, we'll
-                schedule a 30-minute discovery the same week.
+                schedule a 30-minute discovery call the same week.
               </p>
             </div>
 
             <div className="space-y-4 pt-8 border-t border-white/10">
-                <a
-                  href="mailto:contact@thinkit.agency"
-                  className="flex items-center gap-3 text-neutral-300 hover:text-[#00E5FF] transition-colors"
-                  data-testid="contact-email"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>contact@thinkit.agency</span>
-                </a>
+              <a
+                href={BRAND.mailto}
+                onClick={() => trackEvent("email_click", { location: "contact_page" })}
+                className="flex items-center gap-3 text-neutral-300 hover:text-[#00E5FF] transition-colors"
+                data-testid="contact-email"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{BRAND.contactEmail}</span>
+              </a>
               <div className="flex items-center gap-3 text-neutral-500">
                 <MapPin className="w-4 h-4" />
-                <span className="font-mono text-sm">London · Toronto · Bangladesh</span>
+                <span className="font-mono text-sm">{BRAND.locations}</span>
               </div>
               <div className="flex items-center gap-3 pt-2">
                 <span className="live-dot" />
                 <span className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-                  Currently accepting Q1 partnerships
+                  Accepting global partnerships
                 </span>
               </div>
             </div>
@@ -122,9 +178,14 @@ export default function Contact() {
                 </h2>
                 <p className="text-neutral-400 leading-relaxed max-w-md mx-auto">
                   We'll be in touch within one business day. If it's urgent, you can also
-                  reach us directly at contact@thinkit.agency.
+                  reach us directly at{" "}
+                  <a href={BRAND.mailto} className="text-[#00E5FF] hover:underline">
+                    {BRAND.contactEmail}
+                  </a>
+                  .
                 </p>
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
                   data-testid="contact-send-another"
                   className="mt-8 inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
@@ -138,6 +199,20 @@ export default function Contact() {
                 data-testid="contact-form"
                 className="rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md p-8 md:p-10 space-y-6"
               >
+                {/* Accessible off-screen honeypot for automated bots */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website-hp">Website</label>
+                  <input
+                    id="contact-website-hp"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={update("website")}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label className="block">
                     <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
@@ -145,6 +220,7 @@ export default function Contact() {
                     </span>
                     <input
                       required
+                      maxLength={120}
                       value={form.name}
                       onChange={update("name")}
                       placeholder="Ada Lovelace"
@@ -159,6 +235,7 @@ export default function Contact() {
                     <input
                       required
                       type="email"
+                      maxLength={254}
                       value={form.email}
                       onChange={update("email")}
                       placeholder="ada@company.com"
@@ -168,20 +245,36 @@ export default function Contact() {
                   </label>
                 </div>
 
-                <label className="block">
-                  <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
-                    Company
-                  </span>
-                  <input
-                    value={form.company}
-                    onChange={update("company")}
-                    placeholder="Vertex Capital"
-                    data-testid="contact-input-company"
-                    className={inputCls}
-                  />
-                </label>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <label className="block">
+                    <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
+                      Company
+                    </span>
+                    <input
+                      maxLength={160}
+                      value={form.company}
+                      onChange={update("company")}
+                      placeholder="Acme Labs"
+                      data-testid="contact-input-company"
+                      className={inputCls}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
+                      Country / Timezone
+                    </span>
+                    <input
+                      maxLength={100}
+                      value={form.country}
+                      onChange={update("country")}
+                      placeholder="United Kingdom (GMT)"
+                      data-testid="contact-input-country"
+                      className={inputCls}
+                    />
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <label className="block">
                     <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
                       Service
@@ -200,7 +293,7 @@ export default function Contact() {
                   </label>
                   <label className="block">
                     <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
-                      Budget
+                      Budget (USD)
                     </span>
                     <select
                       value={form.budget}
@@ -214,6 +307,22 @@ export default function Contact() {
                       ))}
                     </select>
                   </label>
+                  <label className="block">
+                    <span className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-2 block">
+                      Timeline
+                    </span>
+                    <select
+                      value={form.timeline}
+                      onChange={update("timeline")}
+                      data-testid="contact-input-timeline"
+                      className={inputCls}
+                    >
+                      <option value="" className="bg-[#0a0a0a]">Select…</option>
+                      {TIMELINES.map((t) => (
+                        <option key={t} value={t} className="bg-[#0a0a0a]">{t}</option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
 
                 <label className="block">
@@ -222,10 +331,12 @@ export default function Contact() {
                   </span>
                   <textarea
                     required
+                    minLength={5}
+                    maxLength={4000}
                     rows={6}
                     value={form.message}
                     onChange={update("message")}
-                    placeholder="Tell us about the problem, the timeline, and what success looks like…"
+                    placeholder="Tell us about the problem, your goals, and what success looks like…"
                     data-testid="contact-input-message"
                     className={`${inputCls} resize-none`}
                   />
@@ -240,8 +351,16 @@ export default function Contact() {
                   {loading ? "Sending…" : "Send message"}
                   <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
                 </button>
-                <p className="text-xs text-neutral-600 text-center font-mono">
-                  By submitting, you agree to be contacted by THINK IT.
+                <p className="text-xs text-neutral-600 text-center font-mono leading-relaxed">
+                  By submitting, you agree to our{" "}
+                  <Link to="/privacy" className="text-neutral-400 hover:text-[#00E5FF] underline">
+                    Privacy Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link to="/terms" className="text-neutral-400 hover:text-[#00E5FF] underline">
+                    Terms of Service
+                  </Link>
+                  .
                 </p>
               </form>
             )}
